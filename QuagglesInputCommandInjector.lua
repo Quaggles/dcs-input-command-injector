@@ -13,6 +13,9 @@ local testedDataLuaHashes = {
 local openErrorDialogs = {}
 local suppressedErrorDialogs = {}
 local suppressAllErrorDialogs = false
+local suppressDialogs = DCS.getConfigValue('servermode') == 1 or
+	DCS.getConfigValue('norender') == 1 or
+	DCS.getConfigValue('do_not_emit_modal_warnings') == true
 
 local settingsDirectory = lfs.writedir()..'InputCommands'
 local settingsPath = settingsDirectory..'\\settings.lua'
@@ -73,6 +76,9 @@ end
 local function reportError(message, showRepoLink)
 	message = tostring(message)
 	log.write(quagglesLogName, log.ERROR, message)
+	if suppressDialogs then
+		return
+	end
 
 	local lines = {}
 	local truncated = false
@@ -131,6 +137,9 @@ end
 
 -- Display update availability separately from injector errors so network failures remain silent to users.
 local function reportUpdate(latestVersion, releaseUrl)
+	if suppressDialogs then
+		return
+	end
 	local loaded, MsgWindow = pcall(require, 'MsgWindow')
 	if not loaded then
 		log.write(quagglesLogName, log.WARNING, 'Unable to display update message: '..tostring(MsgWindow))
@@ -308,6 +317,9 @@ local function checkDataLuaCompatibility(settings, state)
 	end
 
 	log.write(quagglesLogName, log.WARNING, message)
+	if suppressDialogs then
+		return
+	end
 	local ok = 'OK'
 	local handler = require('MsgWindow').warning(message, 'Input Command Injector Mod Compatibility', ok)
 	function handler:onChange(buttonText)
