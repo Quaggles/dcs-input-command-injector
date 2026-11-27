@@ -61,7 +61,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           ASSET: ${{ steps.package.outputs.asset }}
           VERSION: ${{ steps.version.outputs.version }}
-        run: gh release create "$GITHUB_REF_NAME" "$ASSET#Open Mod Manager package" --draft --verify-tag --title "$VERSION" --generate-notes
+        run: gh release create "$GITHUB_REF_NAME" "$ASSET" --draft --verify-tag --title "$VERSION" --generate-notes
 
       - name: Upload dry-run package
         if: github.event_name == 'workflow_dispatch'
