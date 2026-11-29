@@ -55,6 +55,8 @@ For the F/A-18C the default input files are located in `DCSWorld\Mods\aircraft\F
 
 The DCS input folder structure needs be duplicated so that the folders relative to `DCSWorld\Mods\aircraft` are placed in `Saved Games\DCS\InputCommands`. The folder structure needs to match <b>EXACTLY</b> for each generic input device you want to add commands to. In my F/A-18C Speedbrake Hold example that means I will create the structure `Saved Games\DCS\InputCommands\FA-18C\Input\FA-18C\joystick\`, for an F-14B in the RIO seat I would create `Saved Games\DCS\InputCommands\F14\Input\F-14B-RIO\joystick`. To find the structure for other aircraft browse to `DCSWorld\Mods\aircraft` and follow the folder structure from there until you find the `joystick`,`keyboard`,etc folders for that aircraft.
 
+Aircraft mods installed in `Saved Games\DCS\Mods\aircraft` use the same structure relative to their `Mods\aircraft` directory. For example, `Saved Games\DCS\Mods\aircraft\A-4E-C\Input\joystick\default.lua` maps to `Saved Games\DCS\InputCommands\A-4E-C\Input\joystick\default.lua`.
+
 <b>IMPORTANT:</b> For some aircraft the 1st and 3rd folders have different names, for example `F14\Input\F-14B-Pilot` make sure this structure is followed correctly or your inputs won't be found. 
 
 An example of the folder structure for some aircraft I have configured:

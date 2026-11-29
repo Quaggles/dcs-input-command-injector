@@ -416,10 +416,24 @@ end
 local function QuagglesInputCommandInjector(deviceGenericName, filename, folder, env, result, verboseLogging)
 	-- Returns true if string starts with supplied string
 	local function StartsWith(String,Start)
-		return string.sub(String,1,string.len(Start))==Start
+		return string.sub(String,1,string.len(Start)):lower()==Start:lower()
 	end
 
 	if verboseLogging then log.write(quagglesLogName, log.INFO, 'Detected loading of type: "'..deviceGenericName..'", filename: "'..filename..'"') end
+	-- Allow paths relative to either the DCS game root or the Saved Games root
+	local function NormalizePath(path)
+		path = path:gsub('\\', '/')
+		for _, root in ipairs({lfs.writedir(), lfs.currentdir()}) do
+			root = root:gsub('\\', '/'):gsub('/$', '')..'/'
+			if StartsWith(path, root) then
+				return './'..path:sub(#root + 1)
+			end
+		end
+		return path
+	end
+	filename = NormalizePath(filename)
+	folder = NormalizePath(folder)
+
 	-- Only operate on files that are in this folder
 	local targetPrefixForAircrafts = "./Mods/aircraft/"
 	local targetPrefixForDotConfig = "./Config/Input/"
@@ -434,7 +448,7 @@ local function QuagglesInputCommandInjector(deviceGenericName, filename, folder,
 	end
 	if targetPrefix then
 		-- Transform path to user folder
-		local newFileName = filename:gsub(targetPrefix, lfs.writedir():gsub('\\','/').."InputCommands/")
+		local newFileName = lfs.writedir():gsub('\\','/').."InputCommands/"..filename:sub(#targetPrefix + 1)
 		if verboseLogging then log.write(quagglesLogName, log.INFO, '--Translated path: "'..newFileName..'"') end
 
 		-- If the user has put a file there continue
